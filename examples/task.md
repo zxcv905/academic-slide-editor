@@ -1,0 +1,1 @@
+Create a concise academic presentation from the synthetic source. Use an editable 16:9 PPTX, speaker notes and source evidence on every scientific slide. Keep the reported values and limitations; do not add statistical or mechanistic claims. Export a real PDF and per-slide PNG previews.

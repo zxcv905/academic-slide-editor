@@ -1,0 +1,7 @@
+{
+  "task":"07-academic-ppt-generate-edit",
+  "modes":["generate","adapt","edit"],
+  "require_notes":true,
+  "require_template":false,
+  "require_audience":false
+}
