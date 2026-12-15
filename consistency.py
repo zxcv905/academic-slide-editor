@@ -3,7 +3,7 @@ from office import *
 from core import dump
 from binding import numbers
 def audit(src,saved,ir,changes,dest,out):
-    records=[];issues=[]
+    records=[];issues=[];other_pages=[]
     inv=inventory(dest)
     chartparts={}
     for e,ch in zip(ir['edits'],changes):
@@ -29,6 +29,12 @@ def audit(src,saved,ir,changes,dest,out):
                 matches.append(dict(field=name,fragment=line[:180],old_value_seen=stale))
                 if stale and not str(e.get('historical_context','')).strip():
                     issues.append(f"page {e['slide']} {name}: {cat} still shows {ch['before']}. Resolve against the source or document historical_context.")
+        for other in inv['slides']:
+            if other['slide']==page['slide']:continue
+            for name,txt in [('notes',other['notes'])]+[(z['name'],z['text']) for z in other['shapes'] if z['text']]:
+                for sentence in re.split(r'[。；;\n!?]',txt):
+                    if cat.casefold() in sentence.casefold() and ch['before'] in numbers(sentence):
+                        other_pages.append(dict(page=other['slide'],category=cat,old=ch['before'],field=name,fragment=sentence[:150],action='check scope and historical context before editing'))
         records.append(dict(slide=e['slide'],cell=slot,category=cat,prior=ch['before'],current=ch['after'],mentions=matches,historical_context=e.get('historical_context')))
     sheets=[]
     for cp,wanted in chartparts.items():
@@ -48,5 +54,5 @@ def audit(src,saved,ir,changes,dest,out):
         require(orig.keys()==new.keys() and extras==rest and diff==set(wanted),'non-target worksheet data changed')
         require(now==dict(old,**wanted),'unexpected value in chart cache')
         sheets.append(dict(part=cp,updated=wanted,protected_cells=len(orig)-len(diff),protected_other_parts=len(rest)))
-    dump(out/'consistency.json',dict(links=records,workbooks=sheets,issues=issues))
+    dump(out/'consistency.json',dict(links=records,workbooks=sheets,issues=issues,other_pages_review=other_pages))
     require(not issues,' | '.join(issues))

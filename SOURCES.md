@@ -1,3 +1,10 @@
+## 本轮方法参考
+
+只研究公开工作方法，统一由本地独立实现。未复制项目代码、提示词、示例资产或模板，未运行上游脚本。引用并不表示拥有再分发授权。
+
+- [summer-ai-lab/academic-ppt-three-stage](https://github.com/summer-ai-lab/academic-ppt-three-stage/blob/9c2667de7cd245b17eb67be73562361e6532e3f5/SKILL.md) · 比较原始视觉与编辑稿，保留源图和实际成稿。
+- [M1n-n9/academic-ppt-master](https://github.com/M1n-n9/academic-ppt-master/blob/6825d33f2931b8894435b9bd25c08cfce3476ff0/SKILL.md) · 保持多页版式约束一致，逐页核实。
+
 # 来源与复用说明
 
 从作者自己上次提交的同题包保留接口、契约处理、输入检查和文本例子。当前版本自行编写任务模块和重开核验流程。上游资料仅用于阅读方法，无捆绑源码、网页、字体、模板或第三方样图。以下为研究时的固定版本，运行时使用宿主已有库。许可注记只用于指明本次阅读范围。
